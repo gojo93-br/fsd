@@ -1,10 +1,8 @@
-const CACHE_NAME = 'diario-roxo-v1';
+const CACHE_NAME = 'diario-roxo-v2'; // Mudei a versão para limpar o cache antigo
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  'https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'
+  '/',             // Página principal
+  '/index.html',   // Arquivo HTML
+  '/manifest.json' // Arquivo do aplicativo
 ];
 
 self.addEventListener('install', function(event) {
@@ -20,9 +18,11 @@ self.addEventListener('fetch', function(event) {
   event.respondWith(
     caches.match(event.request)
       .then(function(response) {
+        // Se o arquivo está no cache, retorna ele
         if (response) {
           return response;
         }
+        // Se não, busca na internet
         return fetch(event.request);
       }
     )
